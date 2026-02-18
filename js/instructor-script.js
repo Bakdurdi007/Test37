@@ -109,12 +109,20 @@ async function onScanSuccess(decodedText) {
         .maybeSingle();
 
     if (service) {
-        // Agar chek allaqachon boshlangan bo'lsa
-        if (service.service_start_time !== null || service.is_active === true) {
-            alert("Bu chek allaqachon band qilingan yoki ishlatilgan!");
+        // Agar dars hozirda AKTIV bo'lsa (ya'ni boshqa instruktor hozir dars o'tayotgan bo'lsa)
+        if (service.is_active === true) {
+            alert("⚠️ BU CHEK BAND!\nHozirda boshqa instruktor ushbu mijoz bilan dars o'tmoqda.");
             isScanning = true;
             return;
         }
+
+        // Agar chek oldin ishlatilgan bo'lsa (ixtiyoriy: agar chek 1 martalik bo'lsa)
+        // if (service.service_start_time !== null && service.is_active === false) {
+        //    alert("Bu chekdan foydalanib bo'lingan!");
+        //    isScanning = true;
+        //    return;
+        // }
+
         currentStudent = service;
         showStudentModal(service);
     } else {
